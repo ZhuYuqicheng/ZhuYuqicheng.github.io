@@ -72,6 +72,9 @@ body[data-step="11"] .glow { transform: translateY(-14vh) scale(1.3); }
 .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(14px); transition: opacity .5s, transform .5s var(--ease), filter .5s; }
 .scene.on .w { opacity: 1; transform: none; filter: none; transition: opacity .9s calc(var(--w) * 65ms + .12s), transform 1s var(--ease) calc(var(--w) * 65ms + .12s), filter .9s calc(var(--w) * 65ms + .12s); }
 .scene.past .w { transform: translateY(-.45em); }
+/* the numbers of a headline are in the page before scenes.js makes them words: hidden from
+   the first frame, they need not fade out while the page appears */
+.line [data-s] { opacity: 0; }
 
 .reveal { opacity: 0; transform: translateY(1.4em) scale(.98); transition: opacity .45s, transform .6s var(--ease); }
 .scene.on .reveal { opacity: 1; transform: none; transition: opacity .9s .55s, transform 1.1s var(--ease) .55s; }
