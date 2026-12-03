@@ -58,7 +58,15 @@ body[data-step="11"] .glow { transform: translateY(-14vh) scale(1.3); }
 .line .dim { color: var(--mute); display: block; }
 .title .line { font-size: 1rem; }
 .title .name { display: block; font-size: clamp(4.5rem, 15.5vw, 17rem); letter-spacing: -.055em; line-height: .9; }
-.title .line .dim { font-size: clamp(1.1rem, 2.45vw, 2.6rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.16; max-width: 25em; margin: 1.2em auto 0; text-wrap: balance; }
+.title .line .dim { font-size: clamp(1.1rem, 2.45vw, 2.6rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.16; max-width: 25em; margin: 4.6vh auto 0; text-wrap: balance; }
+/* between the title and the subtitle: the drawing of what the library does. It does not move; it comes and leaves with the title. */
+.title .emblem { display: block; width: min(44rem, 66vw, 90vh); margin: 5.4vh auto 0; opacity: 0; transform: translateY(.9rem); transition: opacity .45s, transform .5s var(--ease); }
+.title .emblem svg { display: block; width: 100%; height: auto; overflow: visible; }
+.title .emblem svg * { vector-effect: non-scaling-stroke; }
+.scene.on .emblem { opacity: 1; transform: none; transition: opacity 1s .25s, transform 1.1s var(--ease) .25s; }
+.scene.past .emblem { transform: translateY(-.9rem); }
+/* in a window too low for it, the first screen is the title and the subtitle alone */
+@media (max-height: 560px), (min-aspect-ratio: 5/2) and (max-height: 760px) { .title .emblem { display: none; } .title .line .dim { margin-top: 1.2em; } }
 
 /* words rise out of a blur, one after the other; they leave upwards */
 .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(14px); transition: opacity .5s, transform .5s var(--ease), filter .5s; }
