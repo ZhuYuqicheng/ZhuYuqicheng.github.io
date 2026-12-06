@@ -1,10 +1,10 @@
-/* The conformal prediction of kgcp, in JavaScript, for the demo page.
+/* The conformal prediction of cp4kge, in JavaScript, for the demo page.
 
    The page runs no model. It loads what one model predicted (data/sets-umls-transe.js,
-   written by scripts/export_demo.py) and repeats here what src/kgcp does with such
-   predictions: scores.py (the six nonconformity scores, set sizes), conformal.py
-   (SplitConformal) and metrics.py. `verify` checks the result against metrics that kgcp
-   itself computed from the same numbers. */
+   written by demo/export.py) and repeats here what cp4kge does with such predictions:
+   scores.py (the six nonconformity scores), conformal.py (Conformal, with one group; set
+   sizes) and evaluation.py. `verify` checks the result against metrics that cp4kge itself
+   computed from the same numbers. */
 "use strict";
 
 const KGCP = (() => {
@@ -192,7 +192,7 @@ const KGCP = (() => {
     return Float64Array.from(values).sort()[k - 1];
   }
 
-  /* conformal.py, SplitConformal: one threshold for all queries, the conformal quantile of
+  /* conformal.py, Conformal: one threshold for all queries, the conformal quantile of
      the scores that the true answers of the calibration queries `rows` have. */
   function calibrate(S, rows, alpha) {
     return { S, alpha, threshold: conformalQuantile(Array.from(rows, (i) => S.truth[i]), alpha) };
@@ -217,7 +217,7 @@ const KGCP = (() => {
 
   // ---------------------------------------------------------------- metrics
 
-  /* metrics.py: sums over evaluated queries, which may be pooled over several splits. */
+  /* evaluation.py: sums over evaluated queries, which may be pooled over several splits. */
   function accumulator(units, R) {
     return {
       n: 0,
@@ -295,8 +295,8 @@ const KGCP = (() => {
     };
   }
 
-  /* Calibrate on random halves and evaluate on the other halves, pooled as in kgcp's
-     experiments. Returns the summary and the coverage of each split. */
+  /* Calibrate on random halves and evaluate on the other halves, pooled as in
+     cp4kge.evaluate_splits. Returns the summary and the coverage of each split. */
   function repeat(S, alpha, splits, seed = 0) {
     const sums = accumulator(S.N, S.data.R);
     const coverages = [];
@@ -311,14 +311,14 @@ const KGCP = (() => {
 
   // ----------------------------------------------------------- verification
 
-  // the names of kgcp's metrics, and ours
+  // the names of cp4kge's metrics, and ours
   const METRICS = {
     coverage: "coverage", size: "size", empty: "empty", singleton: "singleton",
     coverage_tail: "coverageTail", size_tail: "sizeTail", coverage_head: "coverageHead",
     size_head: "sizeHead", covgap: "covgap", ucg: "ucg", ucr: "ucr", cond_size: "condSize",
   };
 
-  /* Recompute the reference results of a data file: the largest difference from kgcp's
+  /* Recompute the reference results of a data file: the largest difference from cp4kge's
      value of each metric, relative to the value's size. */
   function verify(raw) {
     const cases = [];

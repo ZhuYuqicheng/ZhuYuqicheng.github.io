@@ -1045,7 +1045,7 @@ const steps = (() => {
 /* Scenes 16 and 17: what the library provides. Scene 16: its components, and the published
    methods as combinations of them (one is lit at a time, a click picks it); below, the
    six scores on the model of this story, computed on the first visit. Scene 17: the
-   backends and the benchmark of the paper. */
+   models it takes and the benchmark. */
 const library = (() => {
   const parts = [...document.querySelectorAll(".parts [data-part]")];
   const recipes = [...document.querySelectorAll(".recipes li")];
@@ -1076,7 +1076,7 @@ const library = (() => {
     results.forEach((result) => cell("em", "", `${(100 * result.coverage).toFixed(1)}%`));
   }
 
-  /* The benchmark of prediction sets (data/benchmark.js, from results/conformal): per
+  /* The benchmark of prediction sets (data/benchmark.js, from old/results/conformal): per
      dataset the number of models, the range of their coverage with the Softmax score, and
      the scores with the smallest sets under marginal calibration. */
   const BENCHMARK = window.KGCP_DATA.benchmark.datasets.map((row) => [
@@ -1096,7 +1096,7 @@ const library = (() => {
       row.append(item);
     });
   };
-  line("th", ["Dataset", "Models", "Coverage", "Smallest sets with", "Entities per set"]);
+  line("th", ["Dataset", "Models", "Coverage (Softmax)", "Smallest sets with", "Entities per set"]);
   BENCHMARK.forEach((row) => line("td", row));
 
   let waiting;
